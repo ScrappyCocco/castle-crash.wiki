@@ -2,7 +2,9 @@
 
 ## Breaking the model
 
-All the broken models were broken using the [cell fracture extension](https://extensions.blender.org/add-ons/cell-fracture/) in blender. I am not a 3D modeler so I used the easiest way.
+All the broken models were fractured from the base model using the [cell fracture extension](https://extensions.blender.org/add-ons/cell-fracture/) in blender. I am not a 3D modeler so I used the easiest way.
+
+Some models have 100+ pieces, of course that's performance heavy and usually not reccomended! But because this was only for a tech-demo minigame I really liked the results.
 
 ![broken model in blender](https://github.com/user-attachments/assets/5b37f6b1-ca9e-4a23-8202-70e598befd95)
 
