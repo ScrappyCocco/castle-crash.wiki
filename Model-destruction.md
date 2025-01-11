@@ -12,7 +12,7 @@ As the name suggests, this Component is a game-derivation of Prop. I used it to 
 
 ### Custom-Break
 
-The main difference is the re-definition of the Kill() method, which is the one that break the model. This is done so I can create the Gibs in my local code and edit their data, in this case the most important one is the Material, to switch from the standard material that looks bad on the pieces to the standard simple color material. I also change the Gib Mass, but that's just a test to make them move more when hit by a projectile, this is because every Model and so also every Gib has a calculated Mass based on the side and the collider, that's usually too big.
+The main difference is the re-definition of the Kill() method, which is the one that break the model. This is done so I can create the Gibs in my local code and edit their data, in this case the most important one is the Material, to switch from the standard material that looks bad on the pieces to the standard simple color material. I also change the Gib Mass, but that's just a test to make them move more when hit by a projectile, this is because every Model and so also every Gib has a calculated Mass based on the side and the collider, that's usually a value too high.
 
 So as you can see from the screenshot I have "CustomPropData" that includes:
 
