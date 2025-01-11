@@ -47,3 +47,22 @@ Right now it's already spawned with the forward vector toward the trajectory, of
 # Projectile
 
 ![projectile screenshot](https://github.com/user-attachments/assets/ca923e9c-3aca-4d23-83a0-c249358c2075)
+
+A projectile is a Ball with some logic, executed on the client that fired it.
+
+## Projectile hit
+
+The projectile use `Component.ICollisionListener` to listen to collisions.
+
+* If the hit object has the tag "destructible" is a castle piece, so it checks for MinHitSpeedToBreak, if we have enough speed it calls `CastleDestructibleComponent.Break()`. This is done so if the projectile rolls against something at a very low speed it must not break it;
+* If the hit object has the tag "destructible_prop" is a castle prop like a flag, we don't need a MinHitSpeed for that, so we just call `CastleDestructibleComponent.Break()`.
+* If the hit is a debris nothing happens;
+* If "BreakOnImpact" is true (true by default) and the hit was not a prop, the projectile Break().
+
+## Projectile despawn
+
+To reduce the number of active rigidbodies, the projectile despawn after LifetimeTimer. There was an idea to count the Lifetime only when `RigidbodyComponent.Sleeping || RigidbodyComponent.AngularVelocity.IsNearZeroLength` but that was too slow.
+
+## Projectile break
+
+Another problem was that a projectile, once hit something, would fall down and hit and break something else. This was not logically wrong, but I didn't like it very much. Because of that the Projectile is also a CastleCustomPropComponent, so when the projectile Hit something, Break() is called breaking the model with a more visually appealing effect, in my opinion.
