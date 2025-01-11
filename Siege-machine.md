@@ -34,13 +34,13 @@ The UI code is pretty simple, it's just a bunch of buttons that calls methods on
 
 # Adding a new siege
 
-If you want to add a new siege machine, let's say for example a cannon or a mortar, you just need to make a new prefab like the others and add the code to the UI to select it and to the GameManager to spawn it, it's pretty easy.
+If you want to add a new siege machine, let's say for example a cannon or a mortar, you just need to make a new prefab like the others and add the code to the UI and to the GameManager to spawn it, it's pretty easy.
 
 # Firing
 
-The Siege is executed locally on the client that owns it. Every N seconds it fire a projectile. The projectile is spawned on FireLocation and a force is added on its rigidbody to fire it.
+The Siege is executed locally on the client that owns it and replicated to the others. Every N seconds it fire a projectile. The projectile is spawned on FireLocation and a force is added on its rigidbody to fire it.
 
-Right now it's already spawned with the forward vector toward the trajectory, of course it would have been more interesting to make the trajectory more accurate or even show it, but this does the job.
+Right now it's already spawned with the forward vector toward the trajectory, of course it would have been more interesting to make the trajectory more accurate or even show it, but this does the job. I thought that showing the trajectory would have made everything too easy.
 
 ![fire trajectory](https://github.com/user-attachments/assets/b246f4d4-0669-4de9-b1c4-ce07475f537e)
 
@@ -57,11 +57,13 @@ The projectile use `Component.ICollisionListener` to listen to collisions.
 * If the hit object has the tag "destructible" is a castle piece, so it checks for MinHitSpeedToBreak, if we have enough speed it calls `CastleDestructibleComponent.Break()`. This is done so if the projectile rolls against something at a very low speed it must not break it;
 * If the hit object has the tag "destructible_prop" is a castle prop like a flag, we don't need a MinHitSpeed for that, so we just call `CastleDestructibleComponent.Break()`.
 * If the hit is a debris nothing happens;
-* If "BreakOnImpact" is true (true by default) and the hit was not a prop, the projectile Break().
+* If "BreakOnImpact" is true (true by default) and the hit was not a prop, the projectile Break() (see explanation at the end).
 
 ## Projectile despawn
 
-To reduce the number of active rigidbodies, the projectile despawn after LifetimeTimer. There was an idea to count the Lifetime only when `RigidbodyComponent.Sleeping || RigidbodyComponent.AngularVelocity.IsNearZeroLength` but that was too slow.
+To reduce the number of active rigidbodies, the projectile despawn after LifetimeTimer. 
+
+There was an idea to count the Lifetime only when `RigidbodyComponent.Sleeping || RigidbodyComponent.AngularVelocity.IsNearZeroLength` but that took too much time before despawning the projectile, because it kept being moved from debris or other projectiles.
 
 ## Projectile break
 
