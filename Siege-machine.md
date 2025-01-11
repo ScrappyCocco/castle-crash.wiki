@@ -1,5 +1,7 @@
 # Building the machine
 
+## Input
+
 There's a component on the GameManager called SiegeInputComponent that does a raycast to find the building cell you are hovering. It checks that you can only select cells that `tr.GameObject.Network.IsOwner`, so that are yours. When a hovered cell is clicked, the selected cell is kept as reference and the Player change state to PlayerState.Placing to change the UI.
 
 When you click the UI button (the UI code is basically self-explanatory) the GameManager spawn the Siege Prefab more or less like this
@@ -16,7 +18,7 @@ public void SpawnSiege( SiegeCellComponent CellComponent, GameObject SpawnPositi
 }
 ```
 
-# Siege Prefab
+## Siege Prefab
 
 ![siege prefab screenshot](https://github.com/user-attachments/assets/9a3db6cc-ea11-4148-a142-45c34a8f8828)
 
