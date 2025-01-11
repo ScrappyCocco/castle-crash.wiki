@@ -8,12 +8,12 @@ I suggest you to read [docs.facepunch](https://docs.facepunch.com/s/sbox-dev/), 
 
 ## Game documentation
 
-If you find any typo or grammar error around the documentation please report it to me, thanks.
+If you find any typo or grammar error around the documentation please report it please, thanks for the collaboration.
 
 * [Model import and setup](https://github.com/ScrappyCocco/castle-crash/wiki/Model-import-and-setup): gives you an overview about how I imported and set up the models used in the game;
 * [Model destruction](https://github.com/ScrappyCocco/castle-crash/wiki/Model-destruction): gives you an overview about how a model prefab is setup to be destroyed;
 * [Siege machines](https://github.com/ScrappyCocco/castle-crash/wiki/Siege-machine): gives you an overview about what a siege machine and its projectile do;
-* [Player spawn](https://github.com/ScrappyCocco/castle-crash/wiki/Player-Spawn): gives you a small insight about how the players are spawned.
+* [Player spawn](https://github.com/ScrappyCocco/castle-crash/wiki/Player-Spawn): gives you a small insight about how the players are spawned and managed.
 * [Game finish](https://github.com/ScrappyCocco/castle-crash/wiki/Finish-the-game): gives you an insight about how the game check if it's concluded. Remember the game is not balanced towards that;
 * [Map editing](https://github.com/ScrappyCocco/castle-crash/wiki/Map-editing): gives you the info you need to edit or create your own castle map.
 
