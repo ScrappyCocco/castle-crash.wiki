@@ -1,6 +1,6 @@
 # Prop
 
-As we discussed in the Model import page, a breakable model has to be a [Prop](https://sbox.game/dev/api/Sandbox.Prop). A broken piece from a Prop is a [Gib](https://sbox.game/dev/api/Sandbox.Gib) which essentially is still a Prop except it disappear after an amount of time. If you remember is the Fade Time we saw in the Model import page.
+As we discussed in the Model import page, a breakable model has to be a [Prop](https://sbox.game/dev/api/Sandbox.Prop). A broken piece from a Prop is a [Gib](https://sbox.game/dev/api/Sandbox.Gib) which essentially is still a Prop except it disappear after a determined amount of time. If you have read the other page, is the Fade Time we saw in the Model import page.
 
 Let's have a look a the Prefab
 
@@ -12,7 +12,7 @@ As the name suggests, this Component is a game-derivation of Prop. I used it to 
 
 ### Custom-Break
 
-The main difference is the re-definition of the Kill method, which is the one that break the model. This is done so I can create the Gibs in my local code and edit their data, in this case the most important one is the Material, to switch from the standard material that looks bad on the pieces to the standard simple color material. I also change the Gib Mass, but that's just a test to make them move more when hit by a projectile, this is because every Model and so also every Gib has a calculated Mass based on the side and the collider, that's usually too big.
+The main difference is the re-definition of the Kill() method, which is the one that break the model. This is done so I can create the Gibs in my local code and edit their data, in this case the most important one is the Material, to switch from the standard material that looks bad on the pieces to the standard simple color material. I also change the Gib Mass, but that's just a test to make them move more when hit by a projectile, this is because every Model and so also every Gib has a calculated Mass based on the side and the collider, that's usually too big.
 
 So as you can see from the screenshot I have "CustomPropData" that includes:
 
@@ -23,6 +23,8 @@ So as you can see from the screenshot I have "CustomPropData" that includes:
 ## CastleDestructibleComponent
 
 This is the base component used in game logic, is abstract with a virtual Break() function. The function is [Rpc.Broadcast] so every connected client execute the Break logic on its end. The components explained under here inherit from this component.
+
+As written in the code file [CastleDestructibleComponent.cs](https://github.com/ScrappyCocco/castle-crash/blob/main/castle_crash/code/Game/Castle/CastleDestructibleComponent.cs) the [Rpc.Broadcast] may not work correctly if the Client receive the GameObject.Destroy() information from the Host before the Break() call. A solution might be to make the owner hide the GameObject locally and wait a few more seconds before destroying it, giving the Clients enough time to receive the Rpc.
 
 ### CastleDestructiblePieceComponent
 
