@@ -1,6 +1,6 @@
 # Prop
 
-As we discussed in the Model import page, a breakable model has to be a [Prop](https://sbox.game/dev/api/Sandbox.Prop). A broken piece from a Prop is a [Gib](https://sbox.game/dev/api/Sandbox.Gib) which essentially is still a Prop except it disappear after a determined amount of time. If you have read the other page, is the Fade Time we saw in the Model import page.
+As we discussed in the Model import page, a breakable model has to be a [Prop](https://sbox.game/dev/api/Sandbox.Prop). A broken piece from a Prop is a [Gib](https://sbox.game/dev/api/Sandbox.Gib) which essentially is still a Prop except it disappears after a determined amount of time. If you have read the other page, the time is the Fade Time we saw in the [Model import page](https://github.com/ScrappyCocco/castle-crash/wiki/Model-import-and-setup).
 
 Let's have a look a the Prefab
 
@@ -18,7 +18,7 @@ So as you can see from the screenshot I have "CustomPropData" that includes:
 
 * BrokenPiecesMaterialGroup: The material to use on the Gibs when the Prop is broken;
 * LocalForceDefaultPropKill: If this Prop should call the default Prop.Kill() method instead of using the custom one;
-* SurfaceNameForSoundToPlay: This is a field used to specify the surface sound to play when the model is broken, it's a simple logic copied from the base Prop class for completeness, but is not used.
+* SurfaceNameForSoundToPlay: This is a field used to specify the surface sound to play when the model is broken, it's a simple logic copied from the base Prop class for completeness because the base method is private, but is not used.
 
 ## CastleDestructibleComponent
 
@@ -38,7 +38,7 @@ It might not be very precise because raycast are a little hard to visualize, but
 
 ### CastlePhysicsPropComponent
 
-This component is used on map props as for example all the Flags and the Banners on the Castle. When Break() is called it activate the physics on the model.
+This component is used on map props as for example all the Flags and the Banners on the Castle. When Break() is called it activate the physics on the model, making it move and fall.
 
 ![castle physics prop component](https://github.com/user-attachments/assets/56872438-a15c-4c23-92ff-346b07004faf)
 
