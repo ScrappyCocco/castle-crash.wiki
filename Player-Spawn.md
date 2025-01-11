@@ -6,11 +6,11 @@ On the GameManager there's a component called PlayerSpawnManagerComponent. That 
 
 ![player grid prefab](https://github.com/user-attachments/assets/8d19f10d-04ec-4ebd-9188-b57a1eb07233)
 
-The component use INetworkListener and so execute only on the Host, it's basically a custom NetworkHelper, which is the object the wiki suggest to spawn players.
+The component use INetworkListener and so execute only on the Host. It's basically a custom NetworkHelper, which is the object the wiki suggest to spawn players.
 
 It keeps a list to know on which SpawnPoint a Player Connection is placed.
 
-A player is spawned basically like this, notice that the player must be the owner of the cells!
+A player is spawned basically like this, notice that the player must be the owner of its cells!
 
 ```csharp
 public void OnActive( Connection channel )
