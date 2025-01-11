@@ -25,6 +25,15 @@ Let's see how every model is set up
 
 ![model view](https://github.com/user-attachments/assets/07b40eb0-144b-4ecd-8f56-df5a33e26f27)
 
+## Collisions
+
+I suggest you to look at [Collisions wiki page](https://wiki.facepunch.com/sbox/PhysicsHullFromRender).
+
+For simplicity, because the models are simple and low-poly, I used the PhysicsHullFromRender to create the collision of most of the Castle models
+
+![image](https://github.com/user-attachments/assets/c930c24b-46d2-485d-b34a-0da163fdc5da)
+
+
 ## Importing the BreakPiece
 
 As you can read [from the game wiki](https://wiki.facepunch.com/sbox/Breakpieces) you can import a BreakPiece directly from another model file, and that's how I did it here, I did "Add Break Pieces From Mesh" using the broken model file to have all the pieces.
