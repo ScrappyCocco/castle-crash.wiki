@@ -19,13 +19,13 @@ Yes is the one on the left as you can see from the broken material at the top.
 
 As we're going to see in a second, there was no need for the broken model to have its own .vmdl file, we just need the model file, in this case the .fbx. The .vmdl (game model) file was created because at first I thought about using only the broken models, so in the end I left them but they should not be necessary.
 
-## Model setup
+# Model setup
 
 Let's see how every model is set up
 
 ![model view](https://github.com/user-attachments/assets/07b40eb0-144b-4ecd-8f56-df5a33e26f27)
 
-### Importing the BreakPiece
+## Importing the BreakPiece
 
 As you can read [from the game wiki](https://wiki.facepunch.com/sbox/Breakpieces) you can import a BreakPiece directly from another model file, and that's how I did it here, I did "Add Break Pieces From Mesh" using the broken model file to have all the pieces.
 
@@ -35,13 +35,13 @@ Every BreakPiece has some settings, not all of them work right now, for example 
 
 In this case I edited only the Fade Time to make the piece disappear and be destroyed after 5s, this is to optimize the game to not have too many active pieces at once, killing the framerate.
 
-### Prop and BreakPiece damage
+## Prop and BreakPiece damage
 
 ![prop data comparison](https://github.com/user-attachments/assets/1a52d895-881f-4a96-a49a-b195a674a177)
 
 The model to be breakable has to be a Prop. The wiki suggest us to use the prop_data to set up the Prop Data to use, but mine looked a lot different than the one in the wiki with less properties. For example the health and the damage is not present on my end. Maybe it was just moved and it's my fault, but in the end I just did my own damage logic in the projectile.
 
-## Materials
+# Materials
 
 As you have seen from the screenshot above the broken pieces have the material broken. That might be an easy fix for someone that knows how to model and texture an object but I am just a programmer, sorry.
 For example this is what a broken model would like like that
