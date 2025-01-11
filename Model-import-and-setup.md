@@ -1,4 +1,11 @@
 # Model import
+
+## Breaking the model
+
+All the broken models were broken using the cell fracture in blender. I am not a 3D modeler so I used the easies way.
+
+![broken model in blender](https://github.com/user-attachments/assets/5b37f6b1-ca9e-4a23-8202-70e598befd95)
+
 ## Normal and broken model
 As you can easily see navigating the project, basically every model is divided in the "standard" base model and the "-broken" model.
 We can take the wall model as example
