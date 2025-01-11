@@ -6,4 +6,4 @@ If you want to clone the project and edit or create a new map to have a little f
 
 ![game manager screenshot](https://github.com/user-attachments/assets/9163e0cb-790c-45d8-9190-6c3cccfb94e1)
 
-That component manage everything you need about the game, from the spawn of the players (it needs the spawn point set) to the spawn of the siege machines.
+That component manage everything you need about the game, from the spawn of the players (it needs the spawn points set, and there should be one for each player) to the spawn of the siege machines.
