@@ -8,6 +8,8 @@ I suggest you to read [docs.facepunch](https://docs.facepunch.com/s/sbox-dev/), 
 
 ## Game documentation
 
+If you find any typo or grammar error around the documentation please report it to me, thanks.
+
 * [Model import and setup](https://github.com/ScrappyCocco/castle-crash/wiki/Model-import-and-setup): gives you an overview about how I imported and set up the models used in the game;
 * [Model destruction](https://github.com/ScrappyCocco/castle-crash/wiki/Model-destruction): gives you an overview about how a model prefab is setup to be destroyed;
 * [Siege machines](https://github.com/ScrappyCocco/castle-crash/wiki/Siege-machine): gives you an overview about what a siege machine and its projectile do;
